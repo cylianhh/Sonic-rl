@@ -1,3 +1,5 @@
+from basic_ai import BasicSonicAI
+
 import time
 import pygame
 import stable_retro as retro
@@ -31,6 +33,9 @@ observation, info = env.reset()
 # Modes de contrôle
 mode = "MANUEL"
 running = True
+
+ai = BasicSonicAI()
+ai.reset(env)
 
 # Indices des boutons dans Stable-Retro
 LEFT = 6
@@ -111,6 +116,7 @@ try:
                 elif event.key == pygame.K_TAB:
                     if mode == "MANUEL":
                         mode = "IA"
+                        ai.reset(env)
                     else:
                         mode = "MANUEL"
 
@@ -122,9 +128,8 @@ try:
             action = get_manual_action()
 
         else:
-            # En attendant l'entraînement de l'IA,
-            # Sonic reste immobile dans ce mode.
-            action = [0] * 12
+            # a ameliorer avec l'ia
+            action = ai.get_action(env)
 
         # Exécution d'une action dans le jeu
         observation, reward, terminated, truncated, info = env.step(action)
@@ -132,6 +137,7 @@ try:
         # Réinitialisation si la partie est terminée
         if terminated or truncated:
             observation, info = env.reset()
+            ai.reset(env)
 
         # Affichage
         render_game(observation)
