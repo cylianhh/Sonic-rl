@@ -11,7 +11,7 @@ observation, info = env.reset()
 def execute_action(env, action, frames):
     for _ in range(frames):
         observation, reward, terminated, truncated, info = env.step(action)
-        time.sleep(1 / 60)
+        # time.sleep(1 / 60)
 
         if terminated or truncated:
             break

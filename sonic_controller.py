@@ -4,6 +4,9 @@ import time
 import pygame
 import stable_retro as retro
 import numpy as np
+import os
+
+from agent_dqn import ACTIONS_MAP, DQNAgent, FrameStack
 
 
 # Initialisation de Pygame
@@ -45,6 +48,14 @@ DOWN = 5
 JUMP = 1
 START = 3
 
+# Agent DQN
+stacker = FrameStack(k=4)
+state = stacker.reset(observation)
+agent = DQNAgent(n_actions=len(ACTIONS_MAP))
+
+if os.path.exists("dqn_sonic2_ep50.pt"):
+    agent.load("dqn_sonic2_ep50.pt")
+    print("Modèle entraîné chargé !")
 
 def get_manual_action():
     """Construit l'action à partir des touches actuellement pressées."""
@@ -129,21 +140,30 @@ try:
 
         else:
             # a ameliorer avec l'ia
-            action = ai.get_action(env)
+            # action = ai.get_action(env)
+            
+            # En attendant l'entraînement de l'IA,
+            # Sonic reste immobile dans ce mode.
+            # action = [0] * 12
+
+            action_idx = agent.select_action(state, eval_mode=True)
+            action = ACTIONS_MAP[action_idx]
 
         # Exécution d'une action dans le jeu
         observation, reward, terminated, truncated, info = env.step(action)
+        state = stacker.step(observation)
 
         # Réinitialisation si la partie est terminée
         if terminated or truncated:
             observation, info = env.reset()
-            ai.reset(env)
+            # ai.reset(env)
+            state = stacker.reset(observation)
 
         # Affichage
         render_game(observation)
 
         # Limitation à environ 60 images par seconde
-        clock.tick(60)
+        # clock.tick(60)
 
 finally:
     env.close()

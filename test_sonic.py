@@ -19,7 +19,7 @@ for i in range(300):
     observation, reward, terminated, truncated, info = env.step(action)
 
     # Attendre 1/60 de seconde
-    time.sleep(1 / 60)
+    # time.sleep(1 / 60)
 
     if terminated or truncated:
         observation, info = env.reset()

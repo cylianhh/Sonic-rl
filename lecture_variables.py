@@ -27,7 +27,7 @@ for i in range(300):
         print("Score :", env.data.lookup_value("score"))
         print("----------------------")
 
-    time.sleep(1 / 60)
+    # time.sleep(1 / 60)
 
     if terminated or truncated:
         break
