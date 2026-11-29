@@ -1,6 +1,12 @@
+import json
+import os
+
 import stable_retro as retro
-from agent_dqn import ACTIONS_MAP, DQNAgent, FrameStack
+from agent_dqn import ACTIONS_MAP, DEFAULT_CHECKPOINT_PATH, DQNAgent, FrameStack
 from reward import SonicReward
+
+
+EPISODE_HISTORY_PATH = "episode_history.jsonl"
 
 
 def get_game_state(env):
@@ -16,6 +22,15 @@ def main():
     reward_calc = SonicReward()
     agent = DQNAgent(n_actions=len(ACTIONS_MAP))
     stacker = FrameStack(k=4)
+    if os.path.exists(DEFAULT_CHECKPOINT_PATH):
+        agent.load(DEFAULT_CHECKPOINT_PATH)
+        print(
+            f"Checkpoint chargé : {agent.episodes_completed} épisode(s), "
+            f"{len(agent.memory)} expérience(s) en mémoire."
+        )
+    elif os.path.exists("dqn_sonic2_ep50.pt"):
+        agent.load("dqn_sonic2_ep50.pt")
+        print("Ancien modèle entraîné chargé ; le buffer d'expériences repartira vide.")
 
     episodes = 20
     max_steps_per_ep = 4500  # ~75s à 60 FPS
@@ -56,14 +71,24 @@ def main():
                     break
 
             stats = reward_calc.get_stats()
+            agent.episodes_completed += 1
+            episode_record = {
+                "episode": agent.episodes_completed,
+                "batch_episode": ep,
+                "batch_size": episodes,
+                **stats,
+            }
+            with open(EPISODE_HISTORY_PATH, "a", encoding="utf-8") as history:
+                history.write(json.dumps(episode_record, ensure_ascii=False) + "\n")
+
             print(
-                f"Épisode {ep}/{episodes} | Reward: {stats['reward_total']} | "
+                f"Épisode {agent.episodes_completed} "
+                f"(salve {ep}/{episodes}) | Reward: {stats['reward_total']} | "
                 f"Prog max: {stats['progression_max']} | Anneaux: {stats['anneaux_collectes']} | "
                 f"Eps: {agent.epsilon():.2f}"
             )
 
-            if ep % 50 == 0:
-                agent.save(f"dqn_sonic2_ep{ep}.pt")
+        agent.save(DEFAULT_CHECKPOINT_PATH)
     finally:
         env.close()
 

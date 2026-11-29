@@ -6,7 +6,7 @@ import stable_retro as retro
 import numpy as np
 import os
 
-from agent_dqn import ACTIONS_MAP, DQNAgent, FrameStack
+from agent_dqn import ACTIONS_MAP, DEFAULT_CHECKPOINT_PATH, DQNAgent, FrameStack
 
 
 # Initialisation de Pygame
@@ -53,7 +53,10 @@ stacker = FrameStack(k=4)
 state = stacker.reset(observation)
 agent = DQNAgent(n_actions=len(ACTIONS_MAP))
 
-if os.path.exists("dqn_sonic2_ep50.pt"):
+if os.path.exists(DEFAULT_CHECKPOINT_PATH):
+    agent.load(DEFAULT_CHECKPOINT_PATH)
+    print("Checkpoint d'entraînement chargé !")
+elif os.path.exists("dqn_sonic2_ep50.pt"):
     agent.load("dqn_sonic2_ep50.pt")
     print("Modèle entraîné chargé !")
 

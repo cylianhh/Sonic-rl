@@ -15,3 +15,5 @@ __pycache__/
 models/
 *.zip
 roms/
+dqn_sonic2_training.pt
+episode_history.jsonl
