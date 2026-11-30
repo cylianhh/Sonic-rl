@@ -32,7 +32,7 @@ def main():
         agent.load("dqn_sonic2_ep50.pt")
         print("Ancien modèle entraîné chargé ; le buffer d'expériences repartira vide.")
 
-    episodes = 20
+    episodes = 500
     max_steps_per_ep = 4500  # ~75s à 60 FPS
 
     try:

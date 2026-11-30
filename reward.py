@@ -62,17 +62,17 @@ class SonicReward:
         delta_lives = self.previous_lives - lives
 
         if delta_lives > 0:
-            reward -= 100 * delta_lives
+            reward -= 1000 * delta_lives
             self.lives_lost += delta_lives
 
         # 5. Fin du niveau
         if level_finished and not self.level_finished:
-            reward += 500
+            reward += 5000
             self.level_finished = True
 
         # 6. Game over
         if dead and not self.dead:
-            reward -= 200
+            reward -= 2000
             self.dead = True
 
         # Mise à jour des statistiques
