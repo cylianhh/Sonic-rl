@@ -17,3 +17,8 @@ models/
 roms/
 dqn_sonic2_training.pt
 episode_history.jsonl
+
+*.pt
+*.pt.tmp
+Sonic The Hedgehog 2*.md
+.archive_v1/

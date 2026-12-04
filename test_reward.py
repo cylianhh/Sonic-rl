@@ -1,39 +1,35 @@
-
 from reward import SonicReward
-
 
 reward = SonicReward()
 
-# Initialisation : position 100, 0 anneau, 3 vies
+
+def test(description, **kwargs):
+    # arguments NOMMÉS : plus de confusion entre score / level_finished / dead
+    result = reward.calculate(**kwargs)
+    print(f"{description:<40} : {result:+.2f}")
+
+
+print("=== Progression ===")
 reward.reset(x=100, rings=0, lives=3)
+test("Avancer de 100 px", x=200, rings=0, lives=3)
+test("Reculer de 20 px", x=180, rings=0, lives=3)
+test("Immobile", x=180, rings=0, lives=3)
 
-
-def test(description, x, rings, lives,
-         level_finished=False, dead=False):
-
-    result = reward.calculate(
-        x, rings, lives,
-        level_finished, dead
-    )
-
-    print(f"{description:<25} : {result:+.2f}")
-
-
-# test("Avancer de 100", 200, 0, 3)
-# test("Collecter 3 anneaux", 200, 3, 3)
-# test("Perdre 2 anneaux", 200, 1, 3)
-# test("Perdre une vie", 200, 1, 2)
-# test("Avancer de 50", 250, 1, 2)
-# test("Terminer le niveau", 250, 1, 2, level_finished=True)
-
-# Nouveau scénario : Sonic perd tous ses anneaux
+print("\n=== Anneaux (symétriques : plus de farm) ===")
 reward.reset(x=100, rings=5, lives=3)
+test("Perdre 5 anneaux (touché)", x=100, rings=0, lives=3, hit_received=True)
+test("Récupérer 5 anneaux", x=100, rings=5, lives=3)
 
-test("Perdre 5 anneaux", 100, 0, 3)
-test("Récupérer 2 anneaux", 100, 2, 3)
-test("Perdre une vie sans anneaux", 100, 0, 2)
+print("\n=== Vie perdue (pas de double pénalité d'anneaux) ===")
+reward.reset(x=100, rings=3, lives=3)
+test("Mort : reset anneaux + vie perdue", x=100, rings=0, lives=2)
+
+print("\n=== Fin de niveau / game over ===")
+reward.reset(x=100, rings=0, lives=3)
+test("Terminer le niveau", x=100, rings=0, lives=3, level_finished=True)
+reward.reset(x=100, rings=0, lives=1)
+test("Game over", x=100, rings=0, lives=0, dead=True)
 
 print("\nStatistiques finales :")
-
 for key, value in reward.get_stats().items():
     print(f"{key:<20}: {value}")
