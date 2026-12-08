@@ -146,7 +146,7 @@ def log_episode(agent, stats, batch_ep, batch_total):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--episodes", type=int, default=100)
+    parser.add_argument("--episodes", type=int, default=500)
     parser.add_argument("--fresh", action="store_true", help="ignore le checkpoint existant")
     args = parser.parse_args()
 

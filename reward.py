@@ -7,8 +7,8 @@ class SonicReward:
     SCORE_FACTOR = 0.02        # par point de score
     SCORE_CAP = 10.0           # plafond par pas
     RING_REWARD = 2.0          # symétrique avec RING_LOSS : plus de "farm" d'anneaux
-    RING_LOSS = 5.0
-    HIT_PENALTY = 15.0
+    RING_LOSS = 3.0
+    HIT_PENALTY = 10.0
     LIFE_PENALTY = 50.0
     LEVEL_BONUS = 500.0
     GAME_OVER_PENALTY = 400.0
