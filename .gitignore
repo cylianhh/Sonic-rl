@@ -3,6 +3,7 @@
 venv/
 __pycache__/
 *.py[cod]
+*.pyc
 
 # Fichiers temporaires
 *.log
@@ -22,3 +23,5 @@ episode_history.jsonl
 *.pt.tmp
 Sonic The Hedgehog 2*.md
 .archive_v1/
+
+.DS_Store

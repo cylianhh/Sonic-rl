@@ -16,8 +16,9 @@ from agent_dqn import (
     step_skip,
 )
 from reward import SonicReward
+from collections import deque
 
-EPISODE_HISTORY_PATH = "episode_history_v2.jsonl"
+EPISODE_HISTORY_PATH = "episode_history.jsonl"
 SAVE_INTERVAL = 5            # sauvegarde (poids seulement) toutes les 5 épisodes
 EVAL_INTERVAL = 10           # un épisode d'évaluation (quasi glouton) tous les 10 épisodes
 
@@ -146,7 +147,7 @@ def log_episode(agent, stats, batch_ep, batch_total):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--episodes", type=int, default=500)
+    parser.add_argument("--episodes", type=int, default=100)
     parser.add_argument("--fresh", action="store_true", help="ignore le checkpoint existant")
     args = parser.parse_args()
 
@@ -162,11 +163,13 @@ def main():
               f"{agent.steps_done} décision(s), eps={agent.epsilon():.2f} "
               f"(le buffer repart vide)")
     else:
-        print("Nouvel entraînement (v2) depuis zéro.")
+        print("Nouvel entraînement depuis zéro.")
 
     try:
         env.reset()
         available_vars = set(env.data.list_variables())
+        recent = deque(maxlen=100)   # 1 = niveau terminé, 0 = non, sur les 100 derniers épisodes
+        best_rate = 0                # meilleur taux atteint (en %, car la fenêtre fait 100 épisodes)
 
         for ep in range(1, args.episodes + 1):
             stats = run_episode(env, agent, stacker, reward_calc, available_vars, train=True)
@@ -182,10 +185,11 @@ def main():
             )
             print(f"      Actions : {stats['actions']}")
 
-            if stats["progression_max"] > agent.best_progress:
-                agent.best_progress = stats["progression_max"]
+            recent.append(1 if stats["niveau_termine"] else 0)
+            if len(recent) == 100 and sum(recent) > best_rate:
+                best_rate = sum(recent)
                 agent.save(BEST_CHECKPOINT_PATH)
-                print(f"      Nouveau record de progression : {agent.best_progress}")
+                print(f"      Nouveau meilleur taux de réussite (100 derniers ép.) : {best_rate}%")
 
             if ep % SAVE_INTERVAL == 0:
                 agent.save(DEFAULT_CHECKPOINT_PATH)

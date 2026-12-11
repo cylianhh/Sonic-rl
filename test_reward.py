@@ -15,7 +15,7 @@ test("Avancer de 100 px", x=200, rings=0, lives=3)
 test("Reculer de 20 px", x=180, rings=0, lives=3)
 test("Immobile", x=180, rings=0, lives=3)
 
-print("\n=== Anneaux (symétriques : plus de farm) ===")
+print("\n=== Anneaux ===")
 reward.reset(x=100, rings=5, lives=3)
 test("Perdre 5 anneaux (touché)", x=100, rings=0, lives=3, hit_received=True)
 test("Récupérer 5 anneaux", x=100, rings=5, lives=3)

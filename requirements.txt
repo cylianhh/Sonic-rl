@@ -1,0 +1,5 @@
+stable-retro
+torch
+numpy
+opencv-python
+pygame

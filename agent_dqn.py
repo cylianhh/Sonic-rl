@@ -9,8 +9,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.optim as optim
 
-DEFAULT_CHECKPOINT_PATH = "dqn_sonic2_training.pt" # "dqn_sonic2_v2.pt"
-BEST_CHECKPOINT_PATH = "dqn_sonic2_v2_best.pt"
+DEFAULT_CHECKPOINT_PATH = "dqn_sonic2_training.pt"
+BEST_CHECKPOINT_PATH = "dqn_sonic2_best.pt"
 CHECKPOINT_VERSION = 2
 
 FRAME_SKIP = 4
